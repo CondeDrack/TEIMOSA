@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Joguinho da indecisa</title>
+  <style>
+    body {
+      background-color: pink;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      color: #333;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .pergunta {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 20px auto;
+      width: 80%;
+      max-width: 400px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .pergunta:hover {
+      transform: scale(1.05);
+    }
+
+    .resposta {
+      display: none;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #e60073;
+      cursor: pointer;
+    }
+
+    .respostaExtra {
+      display: none;
+      margin-top: 10px;
+      font-style: italic;
+      color: #800040;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Joguinho da indecisa 😏</h1>
+
+  <!-- Pergunta 1 -->
+  <div class="pergunta" onclick="mostrarResposta(1)">
+    Quando precisar, pra quem eu devo correr?
+    <div class="resposta" id="resposta1" onclick="mostrarExtra(event,1)">
+      👉 Para o Cristian, claro! Bibi teimosa OMG 😏
+      <div class="respostaExtra" id="extra1">✨ Nós sempre conseguimos dar um jeito... não vai ser hoje que não vamos conseguir!</div>
+    </div>
+  </div>
+
+  <!-- Pergunta 2 -->
+  <div class="pergunta" onclick="mostrarResposta(2)">
+    Devo tentar me virar sozinha e esquentar a cabeça?
+    <div class="resposta" id="resposta2" onclick="mostrarExtra(event,2)">
+      😒 Deixa de ser teimosa, criatura!
+      <div class="respostaExtra" id="extra2">✨ Enquanto eu existir, você nunca estará sozinha, meu amor ❤️</div>
+    </div>
+  </div>
+
+  <script>
+    function mostrarResposta(num) {
+      let resposta = document.getElementById("resposta" + num);
+      if (resposta.style.display === "none" || resposta.style.display === "") {
+        resposta.style.display = "block";
+      } else {
+        resposta.style.display = "none";
+        document.getElementById("extra" + num).style.display = "none"; // esconde o extra junto
+      }
+    }
+
+    function mostrarExtra(event, num) {
+      event.stopPropagation(); // impede de fechar a resposta
+      let extra = document.getElementById("extra" + num);
+      if (extra.style.display === "none" || extra.style.display === "") {
+        extra.style.display = "block";
+      } else {
+        extra.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
